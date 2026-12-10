@@ -91,7 +91,7 @@ function ProjectPanel({
 
   return (
     <article
-      className="relative flex min-h-[100svh] w-full items-center px-page py-24 gallery:min-h-0 gallery:flex-none gallery:py-6 text-foreground bg-transparent"
+      className="relative flex min-h-[100svh] w-full items-center px-page py-24 lg:min-h-0 lg:flex-none lg:py-6 compact-gallery:py-2 text-foreground bg-transparent"
       data-project={project.id}
       data-studio-mode={selectedKey}
       onMouseEnter={() => setIsHovered(true)}
@@ -101,10 +101,10 @@ function ProjectPanel({
     >
       <motion.div
         style={{ "--panel-y": y, "--panel-opacity": opacity } as MotionStyle}
-        className="relative mx-auto grid w-full max-w-container gap-8 gallery:grid-cols-[minmax(0,1.05fr)_minmax(0,0.85fr)] gallery:items-center gallery:[transform:translateY(var(--panel-y))] gallery:opacity-[var(--panel-opacity)]"
+        className="relative mx-auto grid w-full max-w-container gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.85fr)] lg:items-center lg:[transform:translateY(var(--panel-y))] compact-gallery:transform-none lg:opacity-[var(--panel-opacity)]"
       >
         <div>
-          <div className="mb-6 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase leading-none tracking-wider text-muted-foreground">
+          <div className="mb-6 flex flex-wrap items-center compact-gallery:mb-3 gap-3 font-mono text-[11px] uppercase leading-none tracking-wider text-muted-foreground">
             <span className="border border-border/30 bg-surface/10 px-3 py-1.5 rounded-full">
               0{index + 1} / {projects.length}
             </span>
@@ -118,17 +118,17 @@ function ProjectPanel({
 
           <motion.h2
             layout
-            className="max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-7xl gallery:text-[clamp(3.75rem,5vw,5.5rem)]"
+            className="max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-7xl lg:text-[clamp(3.75rem,5vw,5.5rem)] compact-gallery:text-[clamp(2rem,8vh,3.5rem)]"
             transition={{ duration: 0.58, ease: PROJECT_EASE }}
           >
             {project.title}
           </motion.h2>
 
-          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-foreground/80 sm:text-xl 2xl:text-2xl">
+          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-foreground/80 sm:text-xl 2xl:text-2xl compact-gallery:mt-3 compact-gallery:text-base compact-gallery:leading-snug">
             {project.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-wrap gap-2 compact-gallery:mt-3 compact-gallery:gap-1.5">
             {project.tags.map((tag) => (
               <span
                 key={tag}
@@ -139,7 +139,7 @@ function ProjectPanel({
             ))}
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-9 flex flex-wrap items-center gap-3 compact-gallery:mt-4">
             <a
               href={project.githubHref}
               target="_blank"
@@ -171,7 +171,7 @@ function ProjectPanel({
         </div>
 
         <motion.div
-          className="relative min-h-[26rem] overflow-hidden border border-border/20 bg-surface/10 backdrop-blur-sm shadow-none rounded-lg"
+          className="relative min-h-[26rem] compact-gallery:min-h-[min(62vh,26rem)] overflow-hidden border border-border/20 bg-surface/10 backdrop-blur-sm shadow-none rounded-lg"
           animate={{
             y: isHovered ? -8 : 0
           }}
@@ -254,17 +254,17 @@ export function ProjectsSection() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative bg-transparent text-foreground gallery:h-[var(--projects-height)]"
+      className="relative bg-transparent text-foreground lg:h-[var(--projects-height)]"
       style={{ '--projects-height': `${projects.length * 100}vh` } as React.CSSProperties}
     >
-      <div className="relative gallery:sticky gallery:top-0 gallery:flex gallery:h-screen gallery:flex-col gallery:overflow-hidden">
-        <div className="pointer-events-none z-20 hidden shrink-0 gallery:block border-b border-border/20 bg-background/5 px-page py-4 backdrop-blur-sm">
+      <div className="relative lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-hidden">
+        <div className="pointer-events-none z-20 hidden shrink-0 lg:block border-b border-border/20 bg-background/5 px-page py-4 compact-gallery:py-2 backdrop-blur-sm">
           <div className="mx-auto flex max-w-container items-center justify-between gap-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
                 Projects / horizontal reveal
               </p>
-              <p className="mt-2 hidden text-xs font-light text-muted-foreground sm:block">
+              <p className="mt-2 hidden text-xs font-light text-muted-foreground sm:block compact-gallery:hidden">
                 Scroll to explore {projects.length} projects.
               </p>
             </div>
@@ -278,7 +278,7 @@ export function ProjectsSection() {
         </div>
 
         <motion.div
-          className="flex w-full flex-col gallery:min-h-0 gallery:flex-1 gallery:flex-row gallery:will-change-transform gallery:[transform:translateX(var(--track-x))]"
+          className="flex w-full flex-col lg:min-h-0 lg:flex-1 lg:flex-row lg:will-change-transform lg:[transform:translateX(var(--track-x))]"
           style={{ "--track-x": x } as MotionStyle}
         >
           {projects.map((project, index) => (

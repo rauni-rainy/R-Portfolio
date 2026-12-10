@@ -14,6 +14,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       options={{
         lerp: 0.11,
         smoothWheel: true,
+        anchors: { immediate: true },
         wheelMultiplier: 0.9
       }}
     >
