@@ -36,53 +36,7 @@ export function HeroSection() {
 
   return (
     <section className="relative flex min-h-screen w-full flex-col items-center justify-center bg-transparent px-page py-24 text-foreground">
-      {/* 1. Floating left-vertical nav */}
-      <nav className="fixed left-8 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-6 text-[13px] font-medium tracking-[0.15em] md:flex">
-        <a
-          href="#projects"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          work
-        </a>
-        <a
-          href="#dissector"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          dissect
-        </a>
-        <a
-          href="#system-design"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          system design
-        </a>
-        <a
-          href="#blockchain"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          blockchain
-        </a>
-        <a
-          href="#framer-design"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          framer design
-        </a>
-        <a
-          href="#skills"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          skills
-        </a>
-        <a
-          href="#contact"
-          className="text-foreground/50 transition-colors duration-300 hover:text-foreground"
-        >
-          contact
-        </a>
-      </nav>
-
-      {/* 2. Center-aligned hero content */}
+      {/* Center-aligned hero content */}
       <div className="flex max-w-4xl flex-col items-center text-center">
         {/* Small label above heading */}
         <motion.span
@@ -140,14 +94,14 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* 3. Impressive bottom text */}
+      {/* Bottom text */}
       <div className="absolute bottom-28 md:bottom-10 left-1/2 z-10 -translate-x-1/2 flex justify-center items-center">
         <span className="text-[10px] md:text-[12px] font-mono tracking-[0.5em] uppercase text-foreground/40 font-semibold text-center whitespace-nowrap">
           ENGINEER • DESIGNER • POLYMATH
         </span>
       </div>
 
-      {/* 4. Bottom-right corner: GitHub + LinkedIn icons */}
+      {/* Bottom-right corner: GitHub + LinkedIn icons */}
       <div className="absolute bottom-12 md:bottom-8 right-1/2 translate-x-1/2 md:right-8 md:translate-x-0 flex items-center gap-4 opacity-40 hover:opacity-80 transition-opacity duration-300">
         <a
           href="https://github.com/rauni-rainy"

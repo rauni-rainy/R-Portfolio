@@ -43,7 +43,7 @@ export const projects = [
       alt: "VedaAI Dashboard Screenshot"
     },
     githubHref: "https://github.com/rauni-rainy/Assign-Ved",
-    liveHref: "https://veda-frontend-170572969444.us-central1.run.app/",
+    liveHref: "https://assign-ved.vercel.app/",
     status: "Production OS",
     metric: "Asynchronous AI Generation"
   },

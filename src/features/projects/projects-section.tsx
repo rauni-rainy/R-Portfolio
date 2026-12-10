@@ -6,6 +6,7 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
+  type MotionStyle,
   type MotionValue
 } from "framer-motion";
 import { useLenis } from "lenis/react";
@@ -69,7 +70,7 @@ function ProjectPanel({
         ? [0.7, 0.92, 1]
         : [Math.max(0, center - 0.2), center, Math.min(1, center + 0.2)];
 
-  const y = useTransform(scrollYProgress, inputRange, [34, 0, -24]);
+  const y = useTransform(scrollYProgress, inputRange, ["34px", "0px", "-24px"]);
   // For the first element, when progress is 0, it should be 1 (fully visible).
   // For the last element, when progress is 1, it should stay at 1.
   const opacityOutputRange =
@@ -90,7 +91,7 @@ function ProjectPanel({
 
   return (
     <article
-      className="relative flex min-h-[100svh] lg:h-screen w-full lg:min-w-[100vw] items-center overflow-visible lg:overflow-hidden px-page py-24 lg:py-12 text-foreground bg-transparent"
+      className="relative flex min-h-[100svh] w-full items-center px-page py-24 gallery:min-h-0 gallery:flex-none gallery:py-6 text-foreground bg-transparent"
       data-project={project.id}
       data-studio-mode={selectedKey}
       onMouseEnter={() => setIsHovered(true)}
@@ -99,8 +100,8 @@ function ProjectPanel({
       onBlur={() => setIsHovered(false)}
     >
       <motion.div
-        style={{ y, opacity }}
-        className="relative mx-auto grid w-full max-w-container gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.85fr)] lg:items-center bg-transparent mobile-no-transform mobile-opacity-100"
+        style={{ "--panel-y": y, "--panel-opacity": opacity } as MotionStyle}
+        className="relative mx-auto grid w-full max-w-container gap-8 gallery:grid-cols-[minmax(0,1.05fr)_minmax(0,0.85fr)] gallery:items-center gallery:[transform:translateY(var(--panel-y))] gallery:opacity-[var(--panel-opacity)]"
       >
         <div>
           <div className="mb-6 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase leading-none tracking-wider text-muted-foreground">
@@ -117,13 +118,13 @@ function ProjectPanel({
 
           <motion.h2
             layout
-            className="max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-foreground sm:text-7xl lg:text-8xl"
+            className="max-w-4xl font-display text-5xl font-semibold leading-[0.95] tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-7xl gallery:text-[clamp(3.75rem,5vw,5.5rem)]"
             transition={{ duration: 0.58, ease: PROJECT_EASE }}
           >
             {project.title}
           </motion.h2>
 
-          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-foreground/80 sm:text-2xl">
+          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-foreground/80 sm:text-xl 2xl:text-2xl">
             {project.description}
           </p>
 
@@ -227,7 +228,7 @@ export function ProjectsSection() {
   const x = useTransform(
     scrollYProgress,
     [0, 1],
-    ["0vw", `-${(projects.length - 1) * 100}vw`]
+    ["0%", `-${(projects.length - 1) * 100}%`]
   );
   const progressScale = useTransform(scrollYProgress, [0, 1], [0.08, 1]);
 
@@ -253,19 +254,11 @@ export function ProjectsSection() {
     <section
       ref={sectionRef}
       id="projects"
-      className="relative bg-transparent text-foreground h-auto lg:h-[var(--projects-height)]"
+      className="relative bg-transparent text-foreground gallery:h-[var(--projects-height)]"
       style={{ '--projects-height': `${projects.length * 100}vh` } as React.CSSProperties}
     >
-      <style dangerouslySetInnerHTML={{
-        __html: `
-        @media (max-width: 1023px) {
-          #projects { height: auto !important; }
-          .mobile-no-transform { transform: none !important; }
-          .mobile-opacity-100 { opacity: 1 !important; }
-        }
-      `}} />
-      <div className="relative lg:sticky lg:top-0 h-auto lg:h-screen overflow-visible lg:overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden lg:block border-b border-border/20 bg-background/5 px-page py-4 backdrop-blur-sm">
+      <div className="relative gallery:sticky gallery:top-0 gallery:flex gallery:h-screen gallery:flex-col gallery:overflow-hidden">
+        <div className="pointer-events-none z-20 hidden shrink-0 gallery:block border-b border-border/20 bg-background/5 px-page py-4 backdrop-blur-sm">
           <div className="mx-auto flex max-w-container items-center justify-between gap-5">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
@@ -284,7 +277,10 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        <motion.div className="flex flex-col lg:flex-row h-full will-change-transform mobile-no-transform" style={{ x }}>
+        <motion.div
+          className="flex w-full flex-col gallery:min-h-0 gallery:flex-1 gallery:flex-row gallery:will-change-transform gallery:[transform:translateX(var(--track-x))]"
+          style={{ "--track-x": x } as MotionStyle}
+        >
           {projects.map((project, index) => (
             <ProjectPanel
               key={project.id}

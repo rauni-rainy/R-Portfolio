@@ -16,6 +16,9 @@ const config = {
       }
     },
     extend: {
+      screens: {
+        gallery: { raw: "(min-width: 72rem) and (min-height: 45rem)" }
+      },
       colors: {
         background: "hsl(var(--color-background) / <alpha-value>)",
         foreground: "hsl(var(--color-foreground) / <alpha-value>)",
