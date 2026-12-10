@@ -11,7 +11,7 @@ const SKILLS_DATA: Omit<SkillNode, "currentX" | "currentY" | "phase">[] = [
   { id: "se", label: "Software Engineering", cluster: "core", x: 0.5, y: 0.58, context: "Principles of designing and building software systems", connections: ["algo", "git", "docker"] },
 
   // Languages
-  { id: "python", label: "Python", cluster: "languages", x: 0.3, y: 0.25, context: "Versatile high-level programming language", connections: ["fastapi", "dsa"] },
+  { id: "python", label: "Python", cluster: "languages", x: 0.3, y: 0.25, context: "Versatile high-level programming language", connections: ["fastapi", "dsa", "langgraph"] },
   { id: "c", label: "C", cluster: "languages", x: 0.35, y: 0.35, context: "Low-level system programming language", connections: ["cpp", "dsa"] },
   { id: "cpp", label: "C++", cluster: "languages", x: 0.45, y: 0.3, context: "Object-oriented systems programming", connections: ["c", "dsa"] },
   { id: "js", label: "JavaScript", cluster: "languages", x: 0.3, y: 0.45, context: "Core language of the web", connections: ["ts", "html", "react", "node"] },
@@ -37,8 +37,12 @@ const SKILLS_DATA: Omit<SkillNode, "currentX" | "currentY" | "phase">[] = [
   { id: "genai", label: "Google Gen AI", cluster: "backend", x: 0.6, y: 0.2, context: "Large language models integration", connections: ["fastapi", "node"] },
   { id: "oauth", label: "OAuth", cluster: "backend", x: 0.85, y: 0.25, context: "Standard for access delegation", connections: ["express", "node", "jwt"] },
 
+  { id: "langgraph", label: "LangGraph", cluster: "backend", x: 0.52, y: 0.12, context: "Coordinates multi-step investigations in FinSentinel AI", connections: ["python", "agents"] },
+  { id: "agents", label: "AI Agents", cluster: "backend", x: 0.72, y: 0.1, context: "Carry out investigation steps for analyst review", connections: ["langgraph", "genai"] },
+
   // Databases
-  { id: "pg", label: "PostgreSQL", cluster: "databases", x: 0.6, y: 0.5, context: "Advanced open-source relational database", connections: ["dbms", "node", "fastapi"] },
+  { id: "pg", label: "PostgreSQL", cluster: "databases", x: 0.6, y: 0.5, context: "Advanced open-source relational database", connections: ["dbms", "node", "fastapi", "pgvector"] },
+  { id: "pgvector", label: "pgvector", cluster: "databases", x: 0.67, y: 0.63, context: "Finds similar cases using vector search in PostgreSQL", connections: ["pg"] },
   { id: "mysql", label: "MySQL", cluster: "databases", x: 0.7, y: 0.55, context: "Popular relational database", connections: ["dbms", "node"] },
   { id: "mongo", label: "MongoDB", cluster: "databases", x: 0.8, y: 0.5, context: "NoSQL document database", connections: ["dbms", "node"] },
   { id: "firebase", label: "Firebase", cluster: "databases", x: 0.85, y: 0.6, context: "BaaS for rapid development", connections: ["mongo", "react", "gcloud"] },

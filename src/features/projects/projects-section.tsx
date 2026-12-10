@@ -193,7 +193,7 @@ function ProjectPanel({
           </div>
 
           <div className="absolute inset-0 pt-10">
-            <ProjectPreviewArt projectId={project.id} isHovered={isHovered} />
+            <ProjectPreviewArt preview={project.preview} isHovered={isHovered} />
           </div>
 
           <motion.div
@@ -272,7 +272,7 @@ export function ProjectsSection() {
                 Projects / horizontal reveal
               </p>
               <p className="mt-2 hidden text-xs font-light text-muted-foreground sm:block">
-                Four builds, four proof points, one adaptable studio system.
+                Scroll to explore {projects.length} projects.
               </p>
             </div>
             <div className="w-32 overflow-hidden rounded-full bg-border/20 sm:w-52">
